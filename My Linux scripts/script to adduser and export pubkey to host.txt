@@ -1,0 +1,18 @@
+sudo mkdir /home/dxcauto/.ssh/
+sudo chmod 700 /home/dxcauto/.ssh/
+sudo chown dxcauto:dxcauto /home/dxcauto/.ssh/
+sudo touch /home/dxcauto/.ssh/authorized_keys
+sudo chmod 600 /home/dxcauto/.ssh/authorized_keys
+sudo chown dxcauto:dxcauto /home/dxcauto/.ssh/authorized_keys
+echo 'ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDrWDMDmI4uTpkrW65FEty3LsHM4i+sdXyj29wcF6JeK6npa8kYSQFrOFRNzKHeluiiuvaq8kl9vpaZ0bfphfTG0Retw8yLBJkQ7KYr3ZzbTIXwsj0k4nHJFloGLOFlQWCCVqppjY5X0Lf1U5HQu4lTaDIoko5lIcKY0l5DgqF1GWd5p1cTEaFNKrrK3iB7dppBFaL/VRjSRnyIZYiOafdYip3NwBXbFWe63gzDTX/F//fXUjAe85ujsrblSBWYmTvAMxyE/YhpP3aiQHN6ELOszUC6hhPaoqPZPoR01HOge2Pk8pMplAyAwXU6fvHd55u/UvN0zB8wpKImcmyNhm1Wd7DIdFGwTm9qtMLZcav51CLdwcooO5jrspaku4B2CRvzG9NbmBEJqumC9OG529ytJq21Mv9ccQ+rflPAIyqRC5bNr7HdHuy++r4Nksp63gDY0eeAx9wno3R2TeEoAj+NvbXbYl0TO+Y0PF2+kS6t3uQdARi02H9Dditi3/D98d0= dxcauto@srsdc307019l001' | sudo tee -a /home/dxcauto/.ssh/authorized_keys
+
+
+
+
+#!/bin/bash
+uptime
+date
+hostname
+id dxcauto
+sudo useradd -m -p $(echo "$enterpasswd" | openssl passwd -1 -stdin) dxcauto
+id dxcauto

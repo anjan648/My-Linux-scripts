@@ -1,0 +1,89 @@
+#!/bin/bash
+
+
+# List of user IDs
+users=(
+a_201053023
+a_201032855
+a_201052841
+a_201040186
+)
+
+# Loop through each user and check password expiry info
+for user in "${users[@]}"; do
+  echo "===== $user ====="
+  chage -l "$user"
+  echo
+done
+
+#!/bin/bash
+
+# List of users to update
+users=(
+a_201053023
+a_201032855
+a_201052841
+a_201040186
+)
+
+# Target expiry date
+EXPIRY_DATE="2025-08-05"
+
+for username in "${users[@]}"; do
+    echo "Processing user: $username"
+
+    # Check if user exists
+    if id "$username" &>/dev/null; then
+        # Set account expiry date
+        chage -E "$EXPIRY_DATE" "$username"
+
+        # Set password max age to 90 days
+        chage -M 90 "$username"
+
+        echo "  ✅ Expiry updated for $username (Account: $EXPIRY_DATE, Password max age: 90 days)"
+    else
+        echo "  ❌ User $username does not exist. Skipping."
+    fi
+    echo ""
+done
+
+
+# List of users
+users=(
+a_201053023
+a_201032855
+a_201052841
+a_201040186
+)
+
+echo "Checking sudo access for users and printing matching sudoers entries..."
+
+for user in "${users[@]}"; do
+  echo "===== $user ====="
+  
+  # Search in /etc/sudoers
+  sudoers_match=$(grep -w "$user" /etc/sudoers)
+  
+  # Search in /etc/sudoers.d/
+  sudoersd_matches=$(grep -rwn "$user" /etc/sudoers.d/ 2>/dev/null)
+
+  if [[ -n "$sudoers_match" || -n "$sudoersd_matches" ]]; then
+    echo "✅ Sudo access FOUND for $user"
+    
+    # Print entries from /etc/sudoers if any
+    if [[ -n "$sudoers_match" ]]; then
+      echo "--- Entry from /etc/sudoers ---"
+      echo "$sudoers_match"
+    fi
+
+    # Print entries from /etc/sudoers.d/* if any
+    if [[ -n "$sudoersd_matches" ]]; then
+      echo "--- Entries from /etc/sudoers.d/ ---"
+      echo "$sudoersd_matches"
+    fi
+  else
+    echo "❌ No sudo access entry found for $user"
+  fi
+
+  echo ""
+done

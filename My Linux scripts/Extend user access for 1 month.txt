@@ -1,0 +1,30 @@
+#!/bin/bash
+
+# List of users to update
+users=(
+a_201053023
+a_201032855
+a_201052841
+a_201040186
+)
+
+# Target expiry date
+EXPIRY_DATE="2025-08-05"
+
+for username in "${users[@]}"; do
+    echo "Processing user: $username"
+
+    # Check if user exists
+    if id "$username" &>/dev/null; then
+        # Set account expiry date
+        chage -E "$EXPIRY_DATE" "$username"
+
+        # Set password max age to 90 days
+        chage -M 90 "$username"
+
+        echo "  ✅ Expiry updated for $username (Account: $EXPIRY_DATE, Password max age: 90 days)"
+    else
+        echo "  ❌ User $username does not exist. Skipping."
+    fi
+    echo ""
+done

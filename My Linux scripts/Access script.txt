@@ -1,0 +1,52 @@
+#!/bin/bash
+
+# List of users
+users=(
+  a_491581
+  a_487407
+  a_436808
+  a_545190
+  a_201024543
+  a_201025219
+  a_201025218
+  a_201025216
+)
+
+echo "Checking sudo access entries for each user..."
+
+for user in "${users[@]}"; do
+  echo -n "$user: "
+  if grep -qw "$user" /etc/sudoers || grep -rqw "$user" /etc/sudoers.d/; then
+    echo "FOUND"
+  else
+    echo "NOT FOUND"
+  fi
+done
+
+
+======================================================================================================================
+
+#!/bin/bash
+
+# List of user IDs
+users=(
+  a_545190
+  a_491581
+  a_436808
+  a_487407
+  a_201024543
+  a_201025219
+  a_201025218
+  a_201025216
+)
+
+# Loop through each user and check password expiry info
+for user in "${users[@]}"; do
+  echo "===== $user ====="
+  chage -l "$user"
+  echo
+done
+
+
+
+===================================================================================================================

@@ -1,0 +1,28 @@
+#!/bin/bash
+
+#nonsysuser=($(awk -F: '$3 >= 1000 && $3 < 65534 {print $1}' /etc/passwd))
+#echo "Iterating through the array:"
+#for user in "${nonsysuser[@]}"; do
+#    echo "User: $user"
+#done
+
+# Check account states
+#echo "Checking account states..."
+hosts=$(hostname)
+ipaddr=$(ifconfig | grep -w 'inet' | awk '{print $2}' | grep -v '127.0.0.1')
+echo "$hosts $ipaddr"
+for user in `awk -F: '$3 >= 1000 && $3 < 65534 {print $1}' /etc/passwd`; do
+#    echo "Account state for user: $user"
+    acct_expiry=$(chage -l "$user" | grep -i "Account expires" | awk -F ': ' '{print $2}')
+    if [ -z "$acct_expiry" ]; then
+        acct_expiry="No"
+    fi
+# Get sudoers details
+#echo "Checking sudoers details..."
+#    echo "Sudoers entry for user: $user"
+    sudo_entry=$(grep -i "$user" /etc/sudoers | grep -v "^#")
+    if [ -z "$sudo_entry" ]; then
+        sudo_entry="No"
+    fi
+    echo "$hosts-$ipaddr-${user}-${acct_expiry}-${sudo_entry}"
+done

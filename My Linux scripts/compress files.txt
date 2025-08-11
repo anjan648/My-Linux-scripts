@@ -1,0 +1,78 @@
+zip -r dest source
+unzip -l zipfilename
+zip -u (adding up new files)  -> Uppend somemore files to existing zip
+zip -d (delete a file)  -->To delete files from zip
+
+unzip filename  ->extract
+
+tar: tape archive
+
+tar -cvf /opt/bkp.tar  /etc
+c=create
+v=verbose
+f=force
+
+tar -xvf /opt/bkp.tar
+-x = extract
+to listout contents of the tar file
+tar -tvf /opt/bkp.tar
+
+To append some more files
+tar --append --file=existing_archive.tar file1 file2 file3
+
+To delete files from zip
+tar --delete --file=myarchive.tar file1 file2 file3
+
+============================================================
+
+gzip ==> Compress=> used to compress the files but original file won't be there..
+
+gunzip ==> extract
+
+gzip file1 file2 file3
+gunzip file1.gz file2.gz file3.gz
+
+-----------------------------------
+
+To zip the tar files with gzip
+
+tar -cvzf
+tar -xvzf
+
+-a = perserves the permissions like source
+-v = verbose
+-z = compress (gzip)
+-r = recorsivley
+
+tar -cvzf /tmp/bkp.tar.gz
+tar -xvzf /tmp/bkp.tar.gz
+tar -tzvf /tmp/bkp.tar.gz  - to see the files of gzip 
+
+
+tar --append --file=file.tar.gz file1 file2 file3
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

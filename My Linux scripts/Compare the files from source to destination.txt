@@ -1,0 +1,14 @@
+#!/bin/bash
+ 
+SOURCE_DIR="/backup/DC3P0788901_DR"
+DEST_DIR="/fra_sa/P0788901/"
+ 
+cd "$SOURCE_DIR" || exit 1
+ 
+for file in *; do
+    if [ -f "$DEST_DIR/$file" ]; then
+        echo "[FOUND] $file"
+    else
+        echo "[MISSING] $file"
+    fi
+done
